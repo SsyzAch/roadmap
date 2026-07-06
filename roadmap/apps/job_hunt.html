@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Hunt Dashboard | Pulse Platform</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Modern Light Mode Palette */
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-border-tertiary: #e2e8f0;
+  --color-border-secondary: #cbd5e1;
+  --color-border-primary: #6366f1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94a3b8;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+  --card-shadow-hover: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f1f5f9;
+  color: var(--color-text-primary);
+}
+
+.wrap {
+  padding: 76px 24px 72px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TOPBAR */
+.top-rule {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-border-tertiary);
+  z-index: 300;
+}
+.topbar {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: var(--color-background-primary);
+  border-bottom: 2px solid var(--color-border-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  z-index: 299;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  transition: color .15s;
+}
+.back-btn:hover {
+  color: var(--color-text-primary);
+}
+.back-btn svg {
+  width: 13px;
+  height: 13px;
+}
+.topbar-center {
+  font-family: var(--font-display);
+  font-size: 18px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.proto-badge {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: #CC0000;
+  color: #FFF;
+  padding: 2px 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* SECTION HEADER */
+.section-header {
+  border-bottom: 3px double #111111;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.section-title {
+  font-size: 24px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: 0;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border-tertiary);
+  margin-bottom: 2rem;
+  background: var(--color-background-primary);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+.page-intro-main,
+.page-intro-side {
+  padding: 28px 32px;
+}
+.page-intro-main {
+  border-right: 1px solid var(--color-border-tertiary);
+}
+.page-intro-side {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+.page-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-border-primary);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.page-intro-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.page-intro-copy {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 64ch;
+}
+.page-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.page-intro-cell {
+  padding: 16px;
+  min-height: 100px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+}
+.page-intro-cell-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
+}
+.page-intro-cell-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.page-intro-cell-copy {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.page-nav a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.page-nav a:hover {
+  background: var(--color-border-primary);
+  color: white;
+  border-color: var(--color-border-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+.support-panel {
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 1.5rem;
+  background: var(--color-background-primary);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.support-panel summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+.support-panel summary:hover {
+  background-color: var(--color-background-secondary);
+}
+.support-panel summary::-webkit-details-marker {
+  display: none;
+}
+.support-panel summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--color-text-tertiary);
+}
+.support-panel[open] summary::after {
+  content: "–";
+}
+.support-panel-body {
+  border-top: 1px solid var(--color-border-tertiary);
+  padding: 20px 24px;
+}
+
+/* LEDGER SYSTEMS */
+.header-stats,
+.cards-grid {
+  display: grid !important;
+  gap: 16px !important;
+  margin-bottom: 2rem !important;
+}
+
+.stat-card {
+  border: 1px solid var(--color-border-tertiary) !important;
+  border-radius: var(--border-radius-lg) !important;
+  background: var(--color-background-primary) !important;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--card-shadow) !important;
+  transition: all 0.3s ease !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+.stat-card .num {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  font-family: var(--font-mono);
+}
+.stat-card .lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+}
+
+/* FILTER BUTTONS & CONTROLS */
+.filter-btn {
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: 9999px;
+  color: var(--color-text-primary);
+  padding: 7px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s ease;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--color-border-primary);
+  color: white;
+  border-color: var(--color-border-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.dependency-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: none;
+}
+.tag-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.tag-med {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* 3-TIER STACKED FLOATING BUTTONS */
+.roadmap-fab {
+  position: fixed;
+  bottom: 144px; /* Top button */
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: var(--color-border-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  text-decoration: none;
+}
+.roadmap-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+.roadmap-fab-tooltip {
+  position: fixed;
+  bottom: 152px;
+  right: 82px;
+  background: var(--color-border-primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+}
+.roadmap-fab:hover + .roadmap-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.project-fab {
+  position: fixed;
+  bottom: 84px; /* Middle button */
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: #10b981;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  text-decoration: none;
+}
+.project-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+.project-fab-tooltip {
+  position: fixed;
+  bottom: 92px;
+  right: 82px;
+  background: #10b981;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+}
+.project-fab:hover + .project-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.college-fab {
+  position: fixed;
+  bottom: 24px; /* Bottom button */
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: #2563EB;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  text-decoration: none;
+}
+.college-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+.college-fab-tooltip {
+  position: fixed;
+  bottom: 32px;
+  right: 82px;
+  background: #2563EB;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+}
+.college-fab:hover + .college-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .header-stats { grid-template-columns: repeat(2, 1fr) !important; }
+  .page-intro { grid-template-columns: 1fr; }
+  .page-intro-main, .page-intro-side { border-right: 0; border-bottom: 1px solid #111111; }
+  .page-intro-side { border-bottom: 0; }
+  .page-intro-grid { grid-template-columns: 1fr; }
+  .page-intro-cell:nth-child(3n) { border-right: 1px solid #111111; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="top-rule"></div>
+  <div class="topbar">
+    <a class="back-btn" href="college_application.html">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back
+    </a>
+    <div class="topbar-center">
+      Job Hunt<span class="proto-badge">Discovery</span>
+    </div>
+    <div class="topbar-right">
+      PULSE PLATFORM
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Standalone Job Hunt Header -->
+    <div class="section-header">
+      <h2 class="section-title">Job Discovery Dashboard</h2>
+      <span class="section-eyebrow">Curated 4th-Year Internships & Junior Roles</span>
+    </div>
+
+    <!-- Job Board Root Render Target -->
+    <div id="job-board-root"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/jobs-data.js"></script>
+  <script src="../assets/js/job-dashboard.js"></script>
+  <script>
+    window.onload = function() {
+      if (window.JobDashboard) {
+        window.JobDashboard.init('job-board-root');
+      }
+    };
+  </script>
+
+  <!-- 3-Tier FAB Stack -->
+  <!-- 1. Career Roadmap (Top) -->
+  <a class="roadmap-fab" href="ai_cloud_engineering_career_roadmap.html">
+    <svg style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+    </svg>
+  </a>
+  <div class="roadmap-fab-tooltip">Career Roadmap Home →</div>
+
+  <!-- 2. Projects Portfolio (Middle) -->
+  <a class="project-fab" href="projects.html">
+    <svg style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+    </svg>
+  </a>
+  <div class="project-fab-tooltip">Projects Portfolio ↓</div>
+
+  <!-- 3. College Application (Bottom) -->
+  <a class="college-fab" href="college_application.html">
+    <svg style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5"/>
+    </svg>
+  </a>
+  <div class="college-fab-tooltip">Graduate College Prep ↓</div>
+
+</body>
+</html>

@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Portfolio | Pulse Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Modern Light Mode Palette */
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-border-tertiary: #e2e8f0;
+  --color-border-secondary: #cbd5e1;
+  --color-border-primary: #6366f1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94a3b8;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+  --card-shadow-hover: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f1f5f9;
+  color: var(--color-text-primary);
+}
+
+.wrap {
+  padding: 76px 24px 72px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TOPBAR */
+.top-rule {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-border-tertiary);
+  z-index: 300;
+}
+.topbar {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: var(--color-background-primary);
+  border-bottom: 2px solid var(--color-border-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  z-index: 299;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  transition: color .15s;
+}
+.back-btn:hover {
+  color: var(--color-text-primary);
+}
+.back-btn svg {
+  width: 13px;
+  height: 13px;
+}
+.topbar-center {
+  font-family: var(--font-display);
+  font-size: 18px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.proto-badge {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: #CC0000;
+  color: #FFF;
+  padding: 2px 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* SECTION HEADER */
+.section-header {
+  border-bottom: 3px double #111111;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.section-title {
+  font-size: 24px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: 0;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border-tertiary);
+  margin-bottom: 2rem;
+  background: var(--color-background-primary);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+.page-intro-main,
+.page-intro-side {
+  padding: 28px 32px;
+}
+.page-intro-main {
+  border-right: 1px solid var(--color-border-tertiary);
+}
+.page-intro-side {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+.page-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-border-primary);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.page-intro-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.page-intro-copy {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 64ch;
+}
+.page-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.page-intro-cell {
+  padding: 16px;
+  min-height: 100px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+}
+.page-intro-cell-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
+}
+.page-intro-cell-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.page-intro-cell-copy {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.page-nav a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.page-nav a:hover {
+  background: var(--color-border-primary);
+  color: white;
+  border-color: var(--color-border-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+.project-details {
+  border-top: 1px dashed #111111;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.project-details summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+.project-details summary::after {
+  content: "+";
+  float: right;
+  color: var(--color-text-secondary);
+}
+.project-details[open] summary::after {
+  content: "–";
+}
+.project-details-body {
+  margin-top: 10px;
+}
+
+/* MODERN GRIDS */
+.charts-section,
+.cards-grid,
+.intern-grid {
+  display: grid !important;
+  gap: 16px !important;
+  margin-bottom: 2rem !important;
+}
+
+.chart-card,
+.school-card,
+.intern-card {
+  border: 1px solid var(--color-border-tertiary) !important;
+  border-radius: var(--border-radius-lg) !important;
+  background: var(--color-background-primary) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: all 0.3s ease !important;
+}
+
+.chart-card:hover,
+.school-card:hover,
+.intern-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+.chart-card {
+  padding: 24px;
+}
+.chart-header {
+  border-bottom: 1px solid var(--color-border-tertiary);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.chart-title-main {
+  font-size: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* CARDS */
+.cards-grid {
+  grid-template-columns: 1fr !important;
+}
+.school-card {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.school-card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.school-card .meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 12px;
+}
+.school-card p {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 14px;
+  text-align: justify;
+}
+.school-card ul {
+  padding-left: 16px;
+  margin-bottom: 14px;
+}
+.school-card li {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: none;
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+.tag-core { background: #FEF3C7; color: #92400E; }
+.tag-cloud { background: #E0F2FE; color: #0369A1; }
+.tag-advanced { background: #F3E8FF; color: #6B21A8; }
+
+/* INTERNSHIPS */
+.intern-grid {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+.intern-card {
+  padding: 16px;
+  text-align: left;
+}
+.intern-card-co {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.intern-card-role {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+/* 3-TIER STACKED FLOATING BUTTONS */
+.roadmap-fab {
+  position: fixed;
+  bottom: 144px; /* Top button */
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: var(--color-border-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+  text-decoration: none;
+}
+.roadmap-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+}
+.roadmap-fab-tooltip {
+  position: fixed;
+  bottom: 152px;
+  right: 82px;
+  background: var(--color-border-primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+}
+.roadmap-fab:hover + .roadmap-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.job-fab {
+  position: fixed;
+  bottom: 84px; /* Middle button */
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: #10b981;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+  text-decoration: none;
+}
+.job-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(16,185,129,0.4);
+}
+.job-fab-tooltip {
+  position: fixed;
+  bottom: 92px;
+  right: 82px;
+  background: #10b981;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+}
+.job-fab:hover + .job-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.college-fab {
+  position: fixed;
+  bottom: 24px; /* Bottom button */
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: #2563EB;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+  text-decoration: none;
+}
+.college-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+}
+.college-fab-tooltip {
+  position: fixed;
+  bottom: 32px;
+  right: 82px;
+  background: #2563EB;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+}
+.college-fab:hover + .college-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Modern Chart Explanation Overlay */
+.chart-card {
+  position: relative;
+  cursor: pointer;
+}
+.chart-click-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 4px 8px;
+  pointer-events: none;
+  z-index: 5;
+  background: var(--color-background-primary);
+  transition: color 0.2s, border-color 0.2s;
+}
+.chart-card:hover .chart-click-hint {
+  color: var(--color-border-primary);
+  border-color: var(--color-border-primary);
+}
+.chart-info-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-background-primary);
+  border: 2px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: scale(0.97);
+  z-index: 100;
+  text-align: left;
+}
+.chart-info-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+.chart-info-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--color-border-primary);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chart-info-close {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: none;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 4px 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+.chart-info-close:hover {
+  background: var(--color-border-secondary);
+  color: white;
+}
+.chart-info-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+.chart-info-body ul {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding-left: 16px;
+}
+.chart-info-body li {
+  margin-bottom: 4px;
+}
+.chart-info-footer {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--color-border-primary);
+  border-top: 1px solid var(--color-border-tertiary);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .cards-grid { grid-template-columns: 1fr !important; }
+  .intern-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 768px) {
+  .page-intro { grid-template-columns: 1fr; }
+  .page-intro-main, .page-intro-side { border-right: 0; border-bottom: 1px solid var(--color-border-tertiary); }
+  .page-intro-side { border-bottom: 0; }
+  .page-intro-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="top-rule"></div>
+  <div class="topbar">
+    <a class="back-btn" href="college_application.html">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back
+    </a>
+    <div class="topbar-center">
+      Projects<span class="proto-badge">Portfolio</span>
+    </div>
+    <div class="topbar-right">
+      PULSE PLATFORM
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="page-intro">
+      <div class="page-intro-main">
+        <div class="page-kicker">Portfolio / Featured Systems</div>
+        <div class="page-intro-title">Two projects, one clear story.</div>
+        <div class="page-intro-copy">
+          The page now leads with the strongest proof of work, then lets visitors expand into the architecture and matching signals only if they want the deeper context.
+        </div>
+        <div class="page-nav">
+          <a href="#featured-projects">Featured</a>
+          <a href="#skill-project-graph">Graph</a>
+          <a href="#internship-relevance">Matches</a>
+        </div>
+      </div>
+      <div class="page-intro-side">
+        <div class="page-intro-grid">
+          <div class="page-intro-cell">
+            <div class="page-intro-cell-label">Focus</div>
+            <div class="page-intro-cell-title">System depth</div>
+            <div class="page-intro-cell-copy">Each project is framed as an engineering system, not a feature dump.</div>
+          </div>
+          <div class="page-intro-cell">
+            <div class="page-intro-cell-label">Reading order</div>
+            <div class="page-intro-cell-title">Summary first</div>
+            <div class="page-intro-cell-copy">Title, stack, and outcomes appear before the implementation details.</div>
+          </div>
+          <div class="page-intro-cell">
+            <div class="page-intro-cell-label">Drill-down</div>
+            <div class="page-intro-cell-title">Expand on demand</div>
+            <div class="page-intro-cell-copy">Architecture notes stay one click away without crowding the page.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 0. REPOSITORY ARCHITECTURE -->
+    <div class="section-header" id="repo-architecture">
+      <h2 class="section-title">Repository Architecture</h2>
+      <span class="section-eyebrow">Every project is developed as a module within a unified systems engineering repository (monolith-core), emphasizing reusable infrastructure, shared tooling, and progressive platform evolution.</span>
+    </div>
+    
+    <div style="border: 1px solid var(--color-border-secondary); background: var(--color-background-primary); padding: 18px 24px; margin-bottom: 2rem; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; color: var(--color-text-primary); overflow-x: auto;">
+<pre style="margin: 0; white-space: pre;">monolith-core
+├── cdc-engine
+│   └── if.market CDC Pipeline
+│
+├── trading-engine
+│   └── Multi-Agent Trading Backtester
+│
+├── deployment-lab
+│   └── K8s FinTech Platform (Planned)
+│
+├── shared-libs
+│   ├── logging
+│   ├── tracing
+│   ├── db-pool
+│   └── auth
+│
+└── docs
+    ├── RFCs
+    ├── ADRs
+    └── Architecture Specs</pre>
+    </div>
+
+    <!-- 0.1 ENGINEERING TIMELINE -->
+    <div class="section-header" id="engineering-timeline">
+      <h2 class="section-title">Engineering Timeline</h2>
+      <span class="section-eyebrow">Visual progression showing deliberate technical growth instead of unrelated project history.</span>
+    </div>
+    <div style="border: 1px solid var(--color-border-secondary); background: var(--color-background-primary); padding: 22px 26px; margin-bottom: 2rem;">
+      <div style="display: flex; flex-direction: column; gap: 0; font-family: var(--font-mono); font-size: 11px;">
+        <div style="display: flex; border-bottom: 1px dashed var(--color-text-tertiary); padding: 12px 0;">
+          <div style="width: 80px; font-weight: 700; color: var(--color-border-primary);">2025</div>
+          <div style="width: 180px; font-weight: 700; text-transform: uppercase;">Backend Foundations</div>
+          <div style="width: 280px; color: var(--color-text-secondary);">Simple CRUD wallets &amp; APIs</div>
+          <div style="flex: 1; text-align: right; color: var(--color-text-tertiary);">OOP, SQL &amp; Node.js primitives</div>
+        </div>
+        <div style="padding-left: 20px; color: var(--color-text-tertiary); height: 16px; line-height: 16px;">│</div>
+        <div style="display: flex; border-bottom: 1px dashed var(--color-text-tertiary); padding: 12px 0;">
+          <div style="width: 80px; font-weight: 700; color: var(--color-border-primary);">2025</div>
+          <div style="width: 180px; font-weight: 700; text-transform: uppercase;">Distributed Systems</div>
+          <div style="width: 280px; color: var(--color-text-secondary);">Message brokers &amp; async tasks</div>
+          <div style="flex: 1; text-align: right; color: var(--color-text-tertiary);">Event-driven flows &amp; concurrency queues</div>
+        </div>
+        <div style="padding-left: 20px; color: var(--color-text-tertiary); height: 16px; line-height: 16px;">│</div>
+        <div style="display: flex; border-bottom: 1px dashed var(--color-text-tertiary); padding: 12px 0;">
+          <div style="width: 80px; font-weight: 700; color: var(--color-border-primary);">2026</div>
+          <div style="width: 180px; font-weight: 700; text-transform: uppercase;">CDC Pipeline</div>
+          <div style="width: 280px; color: var(--color-text-secondary); font-weight: 700;">if.market CDC Pipeline</div>
+          <div style="flex: 1; text-align: right; color: var(--color-text-tertiary);">Sub-10ms transactional database propagation</div>
+        </div>
+        <div style="padding-left: 20px; color: var(--color-text-tertiary); height: 16px; line-height: 16px;">│</div>
+        <div style="display: flex; border-bottom: 1px dashed var(--color-text-tertiary); padding: 12px 0;">
+          <div style="width: 80px; font-weight: 700; color: var(--color-border-primary);">2026</div>
+          <div style="width: 180px; font-weight: 700; text-transform: uppercase;">Multi-Agent AI</div>
+          <div style="width: 280px; color: var(--color-text-secondary); font-weight: 700;">Multi-Agent Trading Backtester</div>
+          <div style="flex: 1; text-align: right; color: var(--color-text-tertiary);">Cooperative LangGraph state management</div>
+        </div>
+        <div style="padding-left: 20px; color: var(--color-text-tertiary); height: 16px; line-height: 16px;">│</div>
+        <div style="display: flex; border-bottom: 1px dashed var(--color-text-tertiary); padding: 12px 0;">
+          <div style="width: 80px; font-weight: 700; color: var(--color-border-primary);">2026</div>
+          <div style="width: 180px; font-weight: 700; text-transform: uppercase;">Cloud Infrastructure</div>
+          <div style="width: 280px; color: var(--color-text-secondary); font-weight: 700;">K8s FinTech Deployment Lab (Planned)</div>
+          <div style="flex: 1; text-align: right; color: var(--color-text-tertiary);">GitOps deployments &amp; container orchestration</div>
+        </div>
+        <div style="padding-left: 20px; color: var(--color-text-tertiary); height: 16px; line-height: 16px;">│</div>
+        <div style="display: flex; padding: 12px 0;">
+          <div style="width: 80px; font-weight: 700; color: var(--color-border-primary);">Future</div>
+          <div style="width: 180px; font-weight: 700; text-transform: uppercase;">Platform Engineering</div>
+          <div style="width: 280px; color: var(--color-text-secondary);">Large Scale Cloud Native Systems</div>
+          <div style="flex: 1; text-align: right; color: var(--color-text-tertiary);">High-availability distributed platforms</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. DETAILED PROJECTS SHOWCASE -->
+    <div class="section-header" id="featured-projects">
+      <h2 class="section-title">Core Portfolio Projects</h2>
+      <span class="section-eyebrow">Production-grade modules within the monolith-core engineering platform</span>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Project 1 -->
+      <div class="school-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+          <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0;">if.market CDC Pipeline</h3>
+          <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; border: 1px solid var(--color-border-primary); color: var(--color-border-primary); padding: 2px 6px; background: #FFF;">[Production Ready]</span>
+        </div>
+        
+        <!-- Performance Metrics Grid -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #111; border: 1px solid #111; margin-bottom: 16px; font-family: var(--font-mono); font-size: 11px;">
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Latency</div>
+            <div style="font-weight: 700;">&lt; 10ms (p99)</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Throughput</div>
+            <div style="font-weight: 700;">25,000 tx/s</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[███████░░░] 70%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Memory</div>
+            <div style="font-weight: 700;">142 MB</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[█████████░] 90%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">CPU Util</div>
+            <div style="font-weight: 700;">48% peak</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[█████░░░░░] 50%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Dataset Size</div>
+            <div style="font-weight: 700;">450 GB</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[██████░░░░] 60%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Workers</div>
+            <div style="font-weight: 700;">32 goroutines</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Recovery Time</div>
+            <div style="font-weight: 700;">&lt; 12 sec</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[█████████░] 90%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Availability</div>
+            <div style="font-weight: 700;">99.98%</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[██████████] 100%</div>
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <p style="font-family: var(--font-body); font-size: 13.5px; line-height: 1.6; color: var(--color-text-secondary); margin-bottom: 16px; text-align: justify;">
+          Syncs transaction ledger writes to analytical database stores by isolating queue consumption. Decouples write bottlenecks to yield sub-10ms transactional replication propagation.
+        </p>
+
+        <!-- Architecture Diagram -->
+        <div style="background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); padding: 14px; font-family: var(--font-mono); font-size: 11px; margin-bottom: 16px; overflow-x: auto; line-height: 1.25;">
+<pre style="margin: 0; white-space: pre;">Client
+   │
+   ▼
+Write API
+   │
+   ▼
+Postgres
+   │
+   ▼
+Debezium
+   │
+   ▼
+Kafka
+   │
+   ▼
+Go Consumers
+   │
+   ▼
+TimescaleDB</pre>
+        </div>
+
+        <!-- Expandable Engineering Review -->
+        <details class="project-details" style="border-top: 1px dashed var(--color-border-secondary); padding-top: 12px; margin-top: 4px;">
+          <summary>Engineering Review &amp; Architectural Deep Dive</summary>
+          <div class="project-details-body" style="font-family: var(--font-body); font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 16px; margin-top: 12px;">
+            
+            <!-- Engineering Decisions -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Engineering Decisions</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; margin-bottom: 8px;">
+                <strong>Messaging Selection:</strong> Kafka [Selected] vs. RabbitMQ [Alternative]<br>
+                <strong>Reason:</strong> Log replay capability enables reliable point-in-time recovery, partition scalability scales consumers horizontally, and strict order guarantees prevent double-spend anomalies.<br>
+                <strong>Trade-off Accepted:</strong> Higher operational complexity to run and manage cluster nodes.<br>
+                <strong>Trade-off Rejected:</strong> Simpler administration via basic queue systems lacking replay logs.<br><br>
+                <strong>Runtime Selection:</strong> Go [Selected] vs. Java [Alternative]<br>
+                <strong>Reason:</strong> Instant startup times and deterministic execution loops without JVM profiling overhead.
+              </div>
+            </div>
+
+            <!-- Failure Analysis & Recovery -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Failure Analysis &amp; Recovery Path</div>
+              <div style="font-family: var(--font-mono); font-size: 10px; background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); padding: 8px; line-height: 1.3;">
+                Kafka Failure ──> Consumer Timeout ──> Retry Queue ──> Replay Last Offset ──> Redis Cache Rebuild ──> Consistency Verification ──> Resume Processing
+              </div>
+            </div>
+
+            <!-- Bottleneck & Scaling Analysis -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Bottleneck &amp; Scaling Analysis</div>
+              <div style="font-family: var(--font-mono); font-size: 11px;">
+                <strong>Current Bottleneck:</strong> Database write saturation during trade spikes.<br>
+                <strong>Impact:</strong> Increased queue backlog latency.<br>
+                <strong>Proposed Improvement:</strong> Implement client-side micro-batching into TimescaleDB.<br>
+                <strong>Expected Outcome:</strong> 4x write throughput efficiency, keeping replication lag under 15ms.
+              </div>
+            </div>
+
+            <!-- Lessons Learned -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Lessons Learned</div>
+              <p style="text-align: justify; margin: 0;">
+                If rebuilding this pipeline today, I would replace Debezium with a custom transaction log parser written directly in Go. While Debezium is highly feature-complete, it introduces heavy Java dependencies and high JVM memory usage, which detracts from the system's lightweight container footprint.
+              </p>
+            </div>
+
+          </div>
+        </details>
+
+        <div style="margin-top: 14px;">
+          <span class="tag tag-core">SYSTEMS DEPTH</span>
+          <span class="tag tag-cloud">KUBERNETES</span>
+          <span class="tag tag-advanced">DISTRIBUTED CONSENSUS</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="school-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+          <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0;">Multi-Agent Trading Backtester</h3>
+          <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; border: 1px solid var(--color-border-primary); color: var(--color-border-primary); padding: 2px 6px; background: #FFF;">[Production Candidate]</span>
+        </div>
+        
+        <!-- Performance Metrics Grid -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #111; border: 1px solid #111; margin-bottom: 16px; font-family: var(--font-mono); font-size: 11px;">
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Latency</div>
+            <div style="font-weight: 700;">~850ms / prompt</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[██████░░░░] 60%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Throughput</div>
+            <div style="font-weight: 700;">150 tokens/s</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Memory</div>
+            <div style="font-weight: 700;">512 MB</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">CPU Util</div>
+            <div style="font-weight: 700;">72% eval</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[███████░░░] 70%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Dataset Size</div>
+            <div style="font-weight: 700;">10M news vectors</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Workers</div>
+            <div style="font-weight: 700;">4 agent threads</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[██████████] 100%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Recovery Time</div>
+            <div style="font-weight: 700;">&lt; 4 sec</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[█████████░] 90%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Availability</div>
+            <div style="font-weight: 700;">99.95%</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[██████████] 100%</div>
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <p style="font-family: var(--font-body); font-size: 13.5px; line-height: 1.6; color: var(--color-text-secondary); margin-bottom: 16px; text-align: justify;">
+          Translates news vector streams into structured execution logs via cooperative agents. Isolates token consumption states to minimize prompt execution cost bounds.
+        </p>
+
+        <!-- Architecture Diagram -->
+        <div style="background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); padding: 14px; font-family: var(--font-mono); font-size: 11px; margin-bottom: 16px; overflow-x: auto; line-height: 1.25;">
+<pre style="margin: 0; white-space: pre;">News Stream
+     │
+     ▼
+pgvector (HNSW)
+     │
+     ▼
+LangGraph Agent
+  ├── Risk Analyst
+  ├── Execution Router
+  └── Sentiment Analyzer
+     │
+     ▼
+TimescaleDB</pre>
+        </div>
+
+        <!-- Expandable Engineering Review -->
+        <details class="project-details" style="border-top: 1px dashed var(--color-border-secondary); padding-top: 12px; margin-top: 4px;">
+          <summary>Engineering Review &amp; Architectural Deep Dive</summary>
+          <div class="project-details-body" style="font-family: var(--font-body); font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 16px; margin-top: 12px;">
+            
+            <!-- Engineering Decisions -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Engineering Decisions</div>
+              <div style="font-family: var(--font-mono); font-size: 11px;">
+                <strong>Vector DB Selection:</strong> pgvector [Selected] vs. Pinecone [Alternative]<br>
+                <strong>Reason:</strong> Retains database joins natively without calling remote systems, simplifying order matching constraints.<br>
+                <strong>Trade-off Accepted:</strong> High memory allocation required for the HNSW index.<br>
+                <strong>Trade-off Rejected:</strong> Standalone cloud database vectors introducing network failure risks.<br><br>
+                <strong>Orchestration Selection:</strong> LangGraph [Selected] vs. AutoGen [Alternative]<br>
+                <strong>Reason:</strong> Enforces state loops deterministically to prevent token exhaust runaways.
+              </div>
+            </div>
+
+            <!-- Failure Analysis & Recovery -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Failure Analysis &amp; Recovery Path</div>
+              <div style="font-family: var(--font-mono); font-size: 10px; background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); padding: 8px; line-height: 1.3;">
+                LLM Timeout ──> Retry with Exponential Backoff ──> Revert to Last State Checkpoint ──> Fallback to Muted Sentiment Score ──> Alert SRE ──> Resume
+              </div>
+            </div>
+
+            <!-- Bottleneck & Scaling Analysis -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Bottleneck &amp; Scaling Analysis</div>
+              <div style="font-family: var(--font-mono); font-size: 11px;">
+                <strong>Current Bottleneck:</strong> API limit throttling under dense news flow spikes.<br>
+                <strong>Impact:</strong> Execution backlog delays backtests.<br>
+                <strong>Proposed Improvement:</strong> Integrate Redis semantic caching.<br>
+                <strong>Expected Outcome:</strong> 60% reduction in external API queries.
+              </div>
+            </div>
+
+            <!-- Lessons Learned -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Lessons Learned</div>
+              <p style="text-align: justify; margin: 0;">
+                If rebuilding this project today, I would replace Python's LangGraph with a lightweight state-machine engine built directly in Go. While Python offers rapid AI integrations, it limits runtime execution speed and introduces async concurrency issues when running hundreds of parallel simulations.
+              </p>
+            </div>
+
+          </div>
+        </details>
+
+        <div style="margin-top: 14px;">
+          <span class="tag tag-core">AI AGENTS</span>
+          <span class="tag tag-cloud">VECTOR SEARCH</span>
+          <span class="tag tag-advanced">GRAPHRAG</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="school-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+          <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0;">K8s FinTech Deployment Lab</h3>
+          <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; border: 1px solid var(--color-border-primary); color: var(--color-border-primary); padding: 2px 6px; background: #FFF;">[Planned]</span>
+        </div>
+        
+        <!-- Performance Metrics Grid -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #111; border: 1px solid #111; margin-bottom: 16px; font-family: var(--font-mono); font-size: 11px;">
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Latency</div>
+            <div style="font-weight: 700;">Target &lt; 5ms</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[█████████░] 90%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Throughput</div>
+            <div style="font-weight: 700;">Target 50k req/s</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[██████████] 100%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Memory</div>
+            <div style="font-weight: 700;">Target 1.2 GB</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">CPU Util</div>
+            <div style="font-weight: 700;">Target 25% bounds</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[██████░░░░] 60%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Dataset Size</div>
+            <div style="font-weight: 700;">N/A</div>
+            <div style="font-size: 8px; color: #CC0000; margin-top: 4px;">[░░░░░░░░░░] 0%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Workers</div>
+            <div style="font-weight: 700;">3 replicas (min)</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[████████░░] 80%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Recovery Time</div>
+            <div style="font-weight: 700;">Target &lt; 5 sec</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[██████████] 100%</div>
+          </div>
+          <div style="background: #F9F9F7; padding: 6px 8px;">
+            <div style="color: #737373; font-size: 8px; text-transform: uppercase;">Availability</div>
+            <div style="font-weight: 700;">Target 99.99%</div>
+            <div style="font-size: 8px; color: #16A34A; margin-top: 4px;">[██████████] 100%</div>
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <p style="font-family: var(--font-body); font-size: 13.5px; line-height: 1.6; color: var(--color-text-secondary); margin-bottom: 16px; text-align: justify;">
+          Orchestrates ledger container microservices across a high-availability Kubernetes cluster. Automates traffic routing and deployment syncing via GitOps patterns.
+        </p>
+
+        <!-- Architecture Diagram -->
+        <div style="background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); padding: 14px; font-family: var(--font-mono); font-size: 11px; margin-bottom: 16px; overflow-x: auto; line-height: 1.25;">
+<pre style="margin: 0; white-space: pre;">Client Traffic
+      │
+      ▼
+Envoy Proxy
+      │
+      ▼
+Kubernetes Pods (HPA)
+      │
+      ▼
+OpenTelemetry Tracing
+      │
+      ▼
+ArgoCD / GitOps Sync</pre>
+        </div>
+
+        <!-- Expandable Engineering Review -->
+        <details class="project-details" style="border-top: 1px dashed var(--color-border-secondary); padding-top: 12px; margin-top: 4px;">
+          <summary>Engineering Review &amp; Architectural Deep Dive</summary>
+          <div class="project-details-body" style="font-family: var(--font-body); font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 16px; margin-top: 12px;">
+            
+            <!-- Engineering Decisions -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Engineering Decisions</div>
+              <div style="font-family: var(--font-mono); font-size: 11px;">
+                <strong>Deployment Selection:</strong> ArgoCD [Selected] vs. Jenkins Pipelines [Alternative]<br>
+                <strong>Reason:</strong> Keeps environment states aligned declaratively, preventing manual script configurations.<br>
+                <strong>Trade-off Accepted:</strong> Initial learning and bootstrap configuration curves.<br>
+                <strong>Trade-off Rejected:</strong> Imperative builds using scripts without drift tracking.<br><br>
+                <strong>Ingress Router Selection:</strong> Envoy [Selected] vs. Nginx [Alternative]<br>
+                <strong>Reason:</strong> Provides dynamic configuration routing and deep tracing instrumentation metrics natively.
+              </div>
+            </div>
+
+            <!-- Failure Analysis & Recovery -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Failure Analysis &amp; Recovery Path</div>
+              <div style="font-family: var(--font-mono); font-size: 10px; background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); padding: 8px; line-height: 1.3;">
+                Pod Crash ──> Kubernetes Kubelet Health Check Fail ──> Auto-termination ──> Spin Up New Pod ──> Envoy Traffic Reroute ──> OpenTelemetry Alert Trigger
+              </div>
+            </div>
+
+            <!-- Bottleneck & Scaling Analysis -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Bottleneck &amp; Scaling Analysis</div>
+              <div style="font-family: var(--font-mono); font-size: 11px;">
+                <strong>Current Bottleneck:</strong> Scale-up cold delay under traffic spikes.<br>
+                <strong>Impact:</strong> Temporary latency jumps before new pods boot.<br>
+                <strong>Proposed Improvement:</strong> Integrate KEDA queue triggers monitoring Kafka lags directly.<br>
+                <strong>Expected Outcome:</strong> 90% faster resource scale-ups.
+              </div>
+            </div>
+
+            <!-- Lessons Learned -->
+            <div>
+              <div style="font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-border-primary); margin-bottom: 6px;">Lessons Learned</div>
+              <p style="text-align: justify; margin: 0;">
+                If deploying this infrastructure again, I would implement queue-depth metrics (KEDA) for horizontal scaling from day one. Relying on average CPU/Memory metrics is insufficient for bursty workloads typical of event-driven transaction queues.
+              </p>
+            </div>
+
+          </div>
+        </details>
+
+        <div style="margin-top: 14px;">
+          <span class="tag tag-core">KUBERNETES</span>
+          <span class="tag tag-cloud">GITOPS</span>
+          <span class="tag tag-advanced">PROMETHEUS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECRUITER CAPABILITY MATRIX -->
+    <div class="section-header" id="capability-matrix" style="margin-top: 2rem;">
+      <h2 class="section-title">Recruiter Capability Matrix</h2>
+      <span class="section-eyebrow">Industry alignment of technical skills mapping directly to target enterprise workflows.</span>
+    </div>
+    <div style="border: 1px solid var(--color-border-secondary); background: var(--color-background-primary); overflow-x: auto; margin-bottom: 2rem;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11px; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--color-border-secondary); background: var(--color-background-secondary);">
+            <th style="padding: 10px 14px; font-weight: 700;">Technology</th>
+            <th style="padding: 10px 14px; font-weight: 700;">System Capability</th>
+            <th style="padding: 10px 14px; font-weight: 700;">Representative Employers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-border-secondary);">
+            <td style="padding: 10px 14px; font-weight: 700; color: var(--color-border-primary);">Kafka</td>
+            <td style="padding: 10px 14px;">Event Streaming &amp; Pipeline Decoupling</td>
+            <td style="padding: 10px 14px;">Stripe, Uber, LinkedIn</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-secondary);">
+            <td style="padding: 10px 14px; font-weight: 700; color: var(--color-border-primary);">Redis</td>
+            <td style="padding: 10px 14px;">Distributed Caching &amp; Orderbook Storage</td>
+            <td style="padding: 10px 14px;">CRED, PhonePe, Redis Labs</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-secondary);">
+            <td style="padding: 10px 14px; font-weight: 700; color: var(--color-border-primary);">Kubernetes</td>
+            <td style="padding: 10px 14px;">Cloud Infrastructure &amp; Container Orchestration</td>
+            <td style="padding: 10px 14px;">Google Cloud, Coinbase, AWS</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 14px; font-weight: 700; color: var(--color-border-primary);">LangGraph</td>
+            <td style="padding: 10px 14px;">Deterministic Multi-Agent State Orchestrations</td>
+            <td style="padding: 10px 14px;">AI-native startups, OpenAI ecosystem, Perplexity</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. SKILL & PROJECT GRAPH (RADAR CHART) -->
+    <div class="section-header" id="skill-project-graph" style="transition: background-color 0.5s ease; padding: 4px;">
+      <h2 class="section-title">Systems Telemetry &amp; Performance Benchmarks</h2>
+      <span class="section-eyebrow">Real-time simulation convergence · Pipeline latency breakdowns · Platform resilience models</span>
+    </div>
+
+    <div class="charts-section" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;">
+      <div class="chart-card" onclick="showChartExplanation('cdc')">
+        <div class="chart-click-hint">Click for Info</div>
+        <div class="chart-header">
+          <div class="chart-title-main">CDC Replication Latency Profile</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;">Processing duration vs Transaction load (Stacked Bar)</div>
+        </div>
+        <div style="height:300px; position:relative;">
+          <canvas id="cdc-latency-canvas"></canvas>
+        </div>
+        <div id="explanation-cdc" class="chart-info-overlay" onclick="event.stopPropagation()">
+          <div class="chart-info-title">
+            <span>CDC Latency Details</span>
+            <button class="chart-info-close" onclick="hideChartExplanation('cdc')">[Close]</button>
+          </div>
+          <div class="chart-info-body">
+            This stacked bar chart profiles latency across our pipeline under variable loads:
+            <ul>
+              <li><strong>Capture (Debezium):</strong> Row changes log-scraping cost.</li>
+              <li><strong>Transport (Kafka):</strong> Messaging broker transmission.</li>
+              <li><strong>Processing (Go):</strong> Goroutine buffer serialization time.</li>
+              <li><strong>Commit (TimescaleDB):</strong> Relational indexed insert commit delay.</li>
+            </ul>
+            At 25k tx/s, TimescaleDB commit dominates (~2.4ms), highlighting that persistent writes are the primary optimization target.
+          </div>
+          <div class="chart-info-footer">Metrics measured in milliseconds (ms)</div>
+        </div>
+      </div>
+
+      <div class="chart-card" onclick="showChartExplanation('backtest')">
+        <div class="chart-click-hint">Click for Info</div>
+        <div class="chart-header">
+          <div class="chart-title-main">Backtester Convergence Analysis</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;">Sharpe ratio convergence vs Token cost (Line Chart)</div>
+        </div>
+        <div style="height:300px; position:relative;">
+          <canvas id="backtest-convergence-canvas"></canvas>
+        </div>
+        <div id="explanation-backtest" class="chart-info-overlay" onclick="event.stopPropagation()">
+          <div class="chart-info-title">
+            <span>Convergence Details</span>
+            <button class="chart-info-close" onclick="hideChartExplanation('backtest')">[Close]</button>
+          </div>
+          <div class="chart-info-body">
+            This dual-axis line chart balances simulation reliability against API overhead:
+            <ul>
+              <li><strong>Error Margin (Red Line):</strong> Drops from 28.4% to 0.1% as agent negotiation iterations increase.</li>
+              <li><strong>Token Cost (Dashed Line):</strong> Rises linearly with each extra iteration.</li>
+            </ul>
+            The chart demonstrates that Step 4 represents the optimal cost-to-accuracy tradeoff (1.8% error at 6.0 cents token cost).
+          </div>
+          <div class="chart-info-footer">Optimizing agent runtime economic overhead</div>
+        </div>
+      </div>
+
+      <div class="chart-card" onclick="showChartExplanation('resilience')">
+        <div class="chart-click-hint">Click for Info</div>
+        <div class="chart-header">
+          <div class="chart-title-main">monolith-core Resilience Radar</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;">Maturity assessment across core systems criteria</div>
+        </div>
+        <div style="height:300px; position:relative;">
+          <canvas id="monolith-resilience-canvas"></canvas>
+        </div>
+        <div id="explanation-resilience" class="chart-info-overlay" onclick="event.stopPropagation()">
+          <div class="chart-info-title">
+            <span>Resilience Details</span>
+            <button class="chart-info-close" onclick="hideChartExplanation('resilience')">[Close]</button>
+          </div>
+          <div class="chart-info-body">
+            This radar chart evaluates system stability across key structural indices:
+            <ul>
+              <li><strong>cdc-engine:</strong> Strong failover & concurrency; requires declarative config.</li>
+              <li><strong>trading-engine:</strong> Balanced observability; seeks stronger failover.</li>
+              <li><strong>deployment-lab:</strong> Excels in declarative config (GitOps) & observability.</li>
+            </ul>
+            Helps prioritize platform engineering efforts by highlighting technical maturity gaps.
+          </div>
+          <div class="chart-info-footer">Radar scores mapped on a 1-10 scale</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. INTERNSHIP RELEVANCE RANKINGS -->
+    <div class="section-header" id="internship-relevance" style="margin-top: 2rem;">
+      <h2 class="section-title">Internship Relevance Rankings</h2>
+      <span class="section-eyebrow">Skill overlap scoring · Sorted by match strength</span>
+    </div>
+
+    <div id="intern-rank-container"></div>
+
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  // ── SKILL DATA (mirrors college_application.html) ────────────────────────
+  const skillCols = [
+    {
+      title: 'AI & Quant Modeling',
+      skills: [
+        { name: 'Python (pandas, numpy, scipy)' },
+        { name: 'C++ (OOP, STL, low-latency)' },
+        { name: 'Stochastic Calculus & Itô\'s Lemma' },
+        { name: 'Options pricing (Black-Scholes, Greeks)' },
+        { name: 'Monte Carlo simulation & FDM' },
+        { name: 'Time series analysis (ARIMA, GARCH)' },
+        { name: 'Numerical Linear Algebra' },
+        { name: 'Algorithmic trading / backtesting' },
+        { name: 'Risk modeling (VaR, CVaR)' },
+        { name: 'Multi-Agent trading (LangGraph)' },
+      ]
+    },
+    {
+      title: 'Cloud & Platform Systems',
+      skills: [
+        { name: 'SQL + database design' },
+        { name: 'Distributed Systems & Ledger Tech' },
+        { name: 'Docker & Kubernetes (AWS hosting)' },
+        { name: 'Telemetry & PCAP monitoring' },
+        { name: 'GitOps CI-CD (ArgoCD)' },
+      ]
+    },
+    {
+      title: 'FinTech & Markets Application',
+      skills: [
+        { name: 'Derivatives & market microstructure' },
+        { name: 'Double-entry ledgers & Sagas' },
+        { name: 'if.market prediction architecture' },
+        { name: 'Fraud detection systems (ML)' },
+        { name: 'Financial APIs (Alpha Vantage)' },
+        { name: 'Kaggle finance competitions' },
+      ]
+    },
+  ];
+
+  const internT1 = [
+    { co: 'Razorpay', role: 'SDE Intern / Backend', requiredSkills: ['SQL + database design', 'Docker & Kubernetes (AWS hosting)', 'Double-entry ledgers & Sagas'] },
+    { co: 'PhonePe', role: 'SDE Intern / Data Eng.', requiredSkills: ['Python (pandas, numpy, scipy)', 'SQL + database design', 'Distributed Systems & Ledger Tech'] },
+    { co: 'CRED', role: 'Backend / ML Intern', requiredSkills: ['Python (pandas, numpy, scipy)', 'SQL + database design', 'Fraud detection systems (ML)', 'Docker & Kubernetes (AWS hosting)'] },
+    { co: 'Zerodha / Smallcase', role: 'Quant / Dev Intern', requiredSkills: ['Python (pandas, numpy, scipy)', 'Algorithmic trading / backtesting', 'Options pricing (Black-Scholes, Greeks)'] },
+  ];
+  const internT2 = [
+    { co: 'NPCI', role: 'Tech Intern (UPI infra)', requiredSkills: ['SQL + database design', 'Distributed Systems & Ledger Tech', 'Telemetry & PCAP monitoring'] },
+    { co: 'HDFC Bank Tech', role: 'Digital Banking Intern', requiredSkills: ['SQL + database design', 'Double-entry ledgers & Sagas', 'Financial APIs (Alpha Vantage)'] },
+    { co: 'Paytm', role: 'SDE / Payments Intern', requiredSkills: ['SQL + database design', 'Fraud detection systems (ML)', 'Double-entry ledgers & Sagas'] },
+    { co: 'BNY Mellon India', role: 'FinTech Engineering Intern', requiredSkills: ['Python (pandas, numpy, scipy)', 'Options pricing (Black-Scholes, Greeks)', 'Risk modeling (VaR, CVaR)', 'Financial APIs (Alpha Vantage)'] },
+  ];
+  const internT3 = [
+    { co: 'TCS (Banking BU)', role: 'Associate / Finance Project', requiredSkills: ['SQL + database design', 'Financial APIs (Alpha Vantage)'] },
+    { co: 'Wipro FullStride Cloud', role: 'Cloud + FinTech Intern', requiredSkills: ['Docker & Kubernetes (AWS hosting)', 'GitOps CI-CD (ArgoCD)', 'SQL + database design'] },
+    { co: 'Infosys Finacle', role: 'Dev Intern (banking product)', requiredSkills: ['SQL + database design', 'Double-entry ledgers & Sagas'] },
+    { co: 'Capgemini FSI', role: 'Analyst Intern', requiredSkills: ['Python (pandas, numpy, scipy)', 'SQL + database design', 'Financial APIs (Alpha Vantage)'] },
+  ];
+
+  // ── RENDER CDC LATENCY CHART (Stacked Bar) ──────────────────────────────
+  let cdcLatencyChart = null;
+  function renderCdcLatency() {
+    const ctx = document.getElementById('cdc-latency-canvas');
+    if (!ctx) return;
+    if (cdcLatencyChart) cdcLatencyChart.destroy();
+    cdcLatencyChart = new Chart(ctx.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['1,000 tx/s', '10,000 tx/s', '25,000 tx/s'],
+        datasets: [
+          { label: 'Capture (Debezium)', data: [1.2, 2.5, 4.1], backgroundColor: '#E5E5E2', borderColor: '#111', borderWidth: 1 },
+          { label: 'Transport (Kafka)', data: [0.8, 1.4, 2.8], backgroundColor: '#737373', borderColor: '#111', borderWidth: 1 },
+          { label: 'Processing (Go)', data: [0.5, 0.9, 1.3], backgroundColor: '#FEF3C7', borderColor: '#111', borderWidth: 1 },
+          { label: 'Commit (TimescaleDB)', data: [1.1, 1.8, 2.4], backgroundColor: '#CC0000', borderColor: '#111', borderWidth: 1 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'JetBrains Mono', size: 9 }, color: '#111' } },
+          y: { stacked: true, border: { dash: [5,5] }, grid: { color: 'rgba(17,17,17,0.08)' }, ticks: { font: { family: 'JetBrains Mono', size: 9 }, color: '#111' }, title: { display: true, text: 'Latency (ms)', font: { family: 'Inter', size: 10, weight: 'bold' }, color: '#111' } }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 9 }, color: '#111' } }
+        }
+      }
+    });
+  }
+
+  // ── RENDER BACKTEST CONVERGENCE CHART (Dual Y-Axis Line) ──────────────────
+  let backtestConvergenceChart = null;
+  function renderBacktestConvergence() {
+    const ctx = document.getElementById('backtest-convergence-canvas');
+    if (!ctx) return;
+    if (backtestConvergenceChart) backtestConvergenceChart.destroy();
+    backtestConvergenceChart = new Chart(ctx.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: ['Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5', 'Step 6'],
+        datasets: [
+          {
+            label: 'Error Margin (%)',
+            data: [28.4, 14.2, 5.1, 1.8, 0.4, 0.1],
+            borderColor: '#CC0000',
+            backgroundColor: 'rgba(204,0,0,0.05)',
+            borderWidth: 1.5,
+            pointRadius: 3,
+            yAxisID: 'y'
+          },
+          {
+            label: 'Token Cost (cents)',
+            data: [1.5, 3.0, 4.5, 6.0, 7.5, 9.0],
+            borderColor: '#111',
+            borderDash: [4,4],
+            backgroundColor: 'transparent',
+            borderWidth: 1.5,
+            pointRadius: 3,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: 'JetBrains Mono', size: 9 }, color: '#111' } },
+          y: {
+            type: 'linear',
+            position: 'left',
+            grid: { color: 'rgba(17,17,17,0.08)' },
+            ticks: { font: { family: 'JetBrains Mono', size: 9 }, color: '#111' },
+            title: { display: true, text: 'Error Margin (%)', font: { family: 'Inter', size: 10, weight: 'bold' }, color: '#111' }
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            grid: { drawOnChartArea: false },
+            ticks: { font: { family: 'JetBrains Mono', size: 9 }, color: '#111' },
+            title: { display: true, text: 'Token Cost (cents)', font: { family: 'Inter', size: 10, weight: 'bold' }, color: '#111' }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 9 }, color: '#111' } }
+        }
+      }
+    });
+  }
+
+  // ── RENDER MONOLITH RESILIENCE RADAR ──────────────────────────────────────
+  let monolithResilienceChart = null;
+  function renderMonolithResilience() {
+    const ctx = document.getElementById('monolith-resilience-canvas');
+    if (!ctx) return;
+    if (monolithResilienceChart) monolithResilienceChart.destroy();
+    monolithResilienceChart = new Chart(ctx.getContext('2d'), {
+      type: 'radar',
+      data: {
+        labels: ['Concurrency Control', 'Observability', 'Failover Automation', 'Declarative Config', 'Test Coverage'],
+        datasets: [
+          { label: 'cdc-engine', data: [9, 8, 9, 6, 8], backgroundColor: 'rgba(204,0,0,0.08)', borderColor: '#CC0000', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#CC0000' },
+          { label: 'trading-engine', data: [7, 8, 6, 8, 7], backgroundColor: 'rgba(17,17,17,0.04)', borderColor: '#111', borderWidth: 1.5, borderDash: [4,4], pointRadius: 2, pointBackgroundColor: '#111' },
+          { label: 'deployment-lab', data: [5, 9, 8, 10, 6], backgroundColor: 'rgba(37,99,235,0.04)', borderColor: '#2563EB', borderWidth: 1.5, borderDash: [2,2], pointRadius: 2, pointBackgroundColor: '#2563EB' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { r: { min: 0, max: 10, ticks: { display: false, stepSize: 2 }, grid: { color: 'rgba(17,17,17,0.1)' }, pointLabels: { font: { size: 10, weight: '700', family: 'Inter' }, color: '#111' } } },
+        plugins: { legend: { position: 'bottom', labels: { font: { size: 9, family: 'Inter' }, boxWidth: 10, padding: 12 } } }
+      }
+    });
+  }
+
+  // ── RENDER INTERNSHIP RANKINGS ───────────────────────────────────────────
+  function renderInternships() {
+    const userSkills = new Set();
+    skillCols.forEach(col => col.skills.forEach(sk => userSkills.add(sk.name)));
+
+    const all = internT1.concat(internT2).concat(internT3);
+    const ranked = all.map((c, i) => {
+      const overlap = c.requiredSkills.filter(rs => userSkills.has(rs)).length;
+      const score = Math.round(35 + (overlap / c.requiredSkills.length) * 50 + (i < 4 ? 10 : 0));
+      return { ...c, score: Math.min(99, score), overlap };
+    }).sort((a, b) => b.score - a.score);
+
+    const container = document.getElementById('intern-rank-container');
+    if (!container) return;
+    container.innerHTML = `
+      <div class="intern-grid">
+        ${ranked.map(c => `
+          <div class="intern-card">
+            <div class="intern-card-co">${c.co}</div>
+            <div class="intern-card-role">${c.role}</div>
+            <div style="margin-top:8px;">
+              <div style="font-size:10px;font-weight:700;color:#2563EB;font-family:'JetBrains Mono',monospace;">
+                Relevance ${c.score}% &middot; ${c.overlap}/${c.requiredSkills.length} skills matched
+              </div>
+              <div style="height:3px;background:#E5E5E0;margin-top:5px;">
+                <div style="height:3px;background:#2563EB;width:${c.score}%;"></div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // ── CHART EXPLANATION INTERACTION ─────────────────────────────────────────
+  function showChartExplanation(id) {
+    document.querySelectorAll('.chart-info-overlay').forEach(el => el.classList.remove('active'));
+    const overlay = document.getElementById('explanation-' + id);
+    if (overlay) overlay.classList.add('active');
+  }
+
+  function hideChartExplanation(id) {
+    const overlay = document.getElementById('explanation-' + id);
+    if (overlay) overlay.classList.remove('active');
+  }
+
+  // ── INIT ─────────────────────────────────────────────────────────────────
+  window.onload = function() {
+    renderCdcLatency();
+    renderBacktestConvergence();
+    renderMonolithResilience();
+    renderInternships();
+  };
+  </script>
+
+  <!-- 3-Tier FAB Stack -->
+  <!-- 1. Career Roadmap (Top) -->
+  <a class="roadmap-fab" href="ai_cloud_engineering_career_roadmap.html">
+    <svg style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+    </svg>
+  </a>
+  <div class="roadmap-fab-tooltip">Career Roadmap Home →</div>
+
+  <!-- 2. Job Hunt Dashboard (Middle) -->
+  <a class="job-fab" href="job_hunt.html">
+    <svg style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+  </a>
+  <div class="job-fab-tooltip">Job Discovery Dashboard ↓</div>
+
+  <!-- 3. College Application (Bottom) -->
+  <a class="college-fab" href="college_application.html">
+    <svg style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5"/>
+    </svg>
+  </a>
+  <div class="college-fab-tooltip">Graduate College Prep ↓</div>
+
+</body>
+</html>

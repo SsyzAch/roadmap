@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aura Calendar 2026-2027: A premium, interactive calendar and planner featuring event creation, search, visual tags, local storage persistence, and multiple vibrant themes.">
+    <title>Aura Calendar | 2026 - 2027 Planner</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+    <!-- Ambient Background Gradients -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+
+
+            <div class="header-actions">
+                <!-- Theme Picker -->
+                <div class="theme-picker" id="themePicker">
+                    <button class="theme-btn active" data-theme="newsprint" title="Newsprint">
+                        <i class="fas fa-newspaper"></i>
+                    </button>
+                    <button class="theme-btn" data-theme="aurora" title="Aurora">
+                        <i class="fas fa-star-and-crescent"></i>
+                    </button>
+                    <button class="theme-btn" data-theme="ocean" title="Ocean">
+                        <i class="fas fa-water"></i>
+                    </button>
+                    <button class="theme-btn" data-theme="forest" title="Forest">
+                        <i class="fas fa-tree"></i>
+                    </button>
+                    <button class="theme-btn" data-theme="midnight" title="Midnight">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <!-- Year Toggles -->
+                <div class="year-selector" role="tablist">
+                    <button id="year-2026-btn" class="year-btn active" role="tab" aria-selected="true" aria-controls="calendar-grid">2026</button>
+                    <button id="year-2027-btn" class="year-btn" role="tab" aria-selected="false" aria-controls="calendar-grid">2027</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="app-body">
+            <!-- Left Panel: 12-Month Calendar Grid -->
+            <section class="calendar-section">
+                <div class="calendar-grid" id="calendar-grid" role="region" aria-label="12-Month Calendar Grid">
+                    <!-- JavaScript will dynamically render 12 months here -->
+                </div>
+            </section>
+
+            <!-- Right Panel: Contextual Sidebar -->
+            <aside class="sidebar-section">
+                <!-- Date Details / Day View -->
+                <div class="sidebar-card glass-panel" id="day-view-panel">
+                    <div class="card-header">
+                        <div class="date-display">
+                            <h2 id="sidebar-day-name">Wednesday</h2>
+                            <p id="sidebar-date-string">July 1, 2026</p>
+                        </div>
+                        <button id="today-btn" class="today-shortcut-btn" title="Jump to Current Date">
+                            Today
+                        </button>
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="search-filter-container">
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="search-events" placeholder="Search events...">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="work">Work</button>
+                            <button class="filter-btn" data-filter="personal">Personal</button>
+                            <button class="filter-btn" data-filter="urgent">Urgent</button>
+                            <button class="filter-btn" data-filter="social">Social</button>
+                        </div>
+                    </div>
+
+                    <!-- Events for the selected date -->
+                    <div class="events-container">
+                        <h3>Schedule</h3>
+                        <div class="events-list" id="events-list">
+                            <!-- Events populated dynamically -->
+                            <div class="empty-state">
+                                <i class="fa-regular fa-bell-slash"></i>
+                                <p>No events scheduled for this day.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Event Inline Form -->
+                    <div class="event-form-wrapper">
+                        <button id="toggle-form-btn" class="add-event-toggle">
+                            <i class="fa-solid fa-plus"></i> Add Event
+                        </button>
+                        
+                        <form id="add-event-form" class="event-form hidden">
+                            <div class="form-group">
+                                <label for="event-title">Event Title</label>
+                                <input type="text" id="event-title" required placeholder="e.g. Project Review meeting" maxlength="50">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="event-time">Time</label>
+                                    <input type="time" id="event-time" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-category">Category</label>
+                                    <select id="event-category" required>
+                                        <option value="work" selected>Work</option>
+                                        <option value="personal">Personal</option>
+                                        <option value="urgent">Urgent</option>
+                                        <option value="social">Social</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="event-notes">Notes (Optional)</label>
+                                <textarea id="event-notes" rows="2" placeholder="Details or location..." maxlength="200"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" id="cancel-event-btn" class="form-btn btn-secondary">Cancel</button>
+                                <button type="submit" class="form-btn btn-primary">Save Event</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+
+
+            </aside>
+        </main>
+
+
+    </div>
+
+    <!-- Application JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

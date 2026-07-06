@@ -1,0 +1,18 @@
+{
+  "version": "2026-06-v1",
+  "source": "Public program profiles & GradCafe-style aggregates (seed — calibrate manually)",
+  "perSchool": {
+    "1": { "sampleSize": 420, "greQ": { "p25": 168, "p50": 170, "p75": 170, "p90": 170 }, "cgpa": { "p25": 8.2, "p50": 8.6, "p75": 9.0 }, "toefl": { "p25": 100, "p50": 105, "p75": 110 }, "indianStemAcceptRate": 0.08 },
+    "2": { "sampleSize": 380, "greQ": { "p25": 167, "p50": 169, "p75": 170, "p90": 170 }, "cgpa": { "p25": 8.0, "p50": 8.5, "p75": 8.9 }, "toefl": { "p25": 100, "p50": 105, "p75": 110 }, "indianStemAcceptRate": 0.10 },
+    "3": { "sampleSize": 310, "greQ": { "p25": 166, "p50": 168, "p75": 170, "p90": 170 }, "cgpa": { "p25": 7.9, "p50": 8.4, "p75": 8.8 }, "toefl": { "p25": 98, "p50": 103, "p75": 108 }, "indianStemAcceptRate": 0.12 },
+    "4": { "sampleSize": 290, "greQ": { "p25": 162, "p50": 165, "p75": 168, "p90": 170 }, "cgpa": { "p25": 7.5, "p50": 8.0, "p75": 8.5 }, "toefl": { "p25": 90, "p50": 95, "p75": 100 }, "indianStemAcceptRate": 0.22 },
+    "5": { "sampleSize": 260, "greQ": { "p25": 163, "p50": 166, "p75": 168, "p90": 170 }, "cgpa": { "p25": 7.8, "p50": 8.2, "p75": 8.7 }, "toefl": { "p25": 95, "p50": 100, "p75": 105 }, "indianStemAcceptRate": 0.20 },
+    "6": { "sampleSize": 340, "greQ": { "p25": 160, "p50": 163, "p75": 166, "p90": 168 }, "cgpa": { "p25": 7.4, "p50": 7.9, "p75": 8.4 }, "toefl": { "p25": 90, "p50": 95, "p75": 100 }, "indianStemAcceptRate": 0.25 },
+    "7": { "sampleSize": 180, "greQ": { "p25": 160, "p50": 163, "p75": 166, "p90": 168 }, "cgpa": { "p25": 7.3, "p50": 7.8, "p75": 8.3 }, "toefl": { "p25": 88, "p50": 92, "p75": 98 }, "indianStemAcceptRate": 0.28 },
+    "8": { "sampleSize": 220, "greQ": { "p25": 165, "p50": 168, "p75": 170, "p90": 170 }, "cgpa": { "p25": 7.6, "p50": 8.1, "p75": 8.6 }, "toefl": { "p25": 92, "p50": 98, "p75": 102 }, "indianStemAcceptRate": 0.30 },
+    "9": { "sampleSize": 200, "greQ": { "p25": 158, "p50": 162, "p75": 165, "p90": 168 }, "cgpa": { "p25": 7.0, "p50": 7.5, "p75": 8.0 }, "toefl": { "p25": 85, "p50": 90, "p75": 95 }, "indianStemAcceptRate": 0.35 },
+    "10": { "sampleSize": 150, "greQ": { "p25": 157, "p50": 161, "p75": 164, "p90": 167 }, "cgpa": { "p25": 6.9, "p50": 7.4, "p75": 7.9 }, "toefl": { "p25": 85, "p50": 90, "p75": 95 }, "indianStemAcceptRate": 0.38 },
+    "11": { "sampleSize": 120, "greQ": { "p25": 155, "p50": 160, "p75": 163, "p90": 166 }, "cgpa": { "p25": 6.8, "p50": 7.3, "p75": 7.8 }, "toefl": { "p25": 80, "p50": 88, "p75": 92 }, "indianStemAcceptRate": 0.42 },
+    "12": { "sampleSize": 140, "greQ": { "p25": 155, "p50": 159, "p75": 162, "p90": 165 }, "cgpa": { "p25": 6.7, "p50": 7.2, "p75": 7.7 }, "toefl": { "p25": 80, "p50": 85, "p75": 90 }, "indianStemAcceptRate": 0.45 }
+  }
+}
